@@ -96,3 +96,26 @@ This repository ships with **optimized firmware/code, AISCAD-compatible parametr
 </p>
 
 Released under the **[MIT License](./LICENSE)**. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CHANGELOG.md](./CHANGELOG.md).
+
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD Parametric CAD (`.scadz`) & Physics Simulation (v1.3.0)
+
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository include native **`.scadz`** archives designed to be opened, customized, and simulated in **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** (verified with Manifold CSG compilation and `Rapier3D` `22`-node rigid-body dynamics).
+
+<p align="center">
+  <img src="./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif" alt="Dual-Arm_Wheeled_Robot AISCAD Physics Simulation GIF" width="680"/>
+</p>
+
+| `.scadz` Archive | Type | How to Open & Simulate |
+|---|---|---|
+| **[`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz)** | **⚡ Multi-Body Physics Simulation Assembly** (`assembly` + `sim.rigid`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to run live dynamics (see [`aiscad/README.md`](./aiscad/README.md)) |
+| [`aiscad/torso_dual_arm_frame.scadz`](./aiscad/torso_dual_arm_frame.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad/parametric/torso_dual_arm_frame.scadz`](./cad/parametric/torso_dual_arm_frame.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+
+### v1.3.0 Engineering Highlights
+- Aligned [`software/bimanual_coordinator.py`](./software/bimanual_coordinator.py) with measured VLS-AGV deck height (`440 mm`) and 6-DOF Arm URDF reach (`432 mm`).
+- Added 24V triple-bus power & contactor E-STOP schematic [`docs/POWER_SCHEMATIC.md`](./docs/POWER_SCHEMATIC.md), whole-body [`urdf/dual_arm_wheeled_robot.urdf`](./urdf/dual_arm_wheeled_robot.urdf), and [`cad/stl/torso_dual_arm_frame.stl`](./cad/stl/torso_dual_arm_frame.stl).
+- Added unified whole-body middleware router [`software/ros2_whole_body_node.py`](./software/ros2_whole_body_node.py).
+
+---
+<!-- AISCAD_SECTION_END -->

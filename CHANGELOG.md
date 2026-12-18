@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`Rapier3D`) 实测通过并录制动态仿真 [`aiscad/dual_arm_wheeled_robot_aiscad_sim.gif`](./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif)。
+- 将整机协调 SDK [`software/bimanual_coordinator.py`](./software/bimanual_coordinator.py) 与 VLS-AGV 顶板高度（`440 mm`）及 6-DOF 机械臂 SolidWorks URDF 真实臂展（`432 mm`）严格对齐。
+- 新增 24V 三总线隔离配电与接触器急停原理图 [`docs/POWER_SCHEMATIC.md`](./docs/POWER_SCHEMATIC.md)、整机 [`urdf/dual_arm_wheeled_robot.urdf`](./urdf/dual_arm_wheeled_robot.urdf) 及可打印肩部躯干 [`cad/stl/torso_dual_arm_frame.stl`](./cad/stl/torso_dual_arm_frame.stl)。
+- 新增跨子系统统一路由中间件 [`software/ros2_whole_body_node.py`](./software/ros2_whole_body_node.py)（同步编排 AGV BLE 指令、左右双臂大端结构体包与 16 路感知头串口帧）。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade

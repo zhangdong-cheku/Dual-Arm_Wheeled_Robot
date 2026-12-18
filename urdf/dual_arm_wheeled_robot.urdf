@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="dual_arm_wheeled_robot">
+  <link name="agv_base_link"><visual><origin xyz="0 0 0.22"/><geometry><box size="0.54 0.42 0.44"/></geometry></visual></link>
+  <link name="turntable_link"><visual><geometry><cylinder radius="0.16" length="0.04"/></geometry></visual></link>
+  <joint name="turntable_yaw" type="revolute">
+    <origin xyz="0 0 0.44"/><parent link="agv_base_link"/><child link="turntable_link"/><axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="30" velocity="1.2"/>
+  </joint>
+  <link name="torso_mast_link"><visual><origin xyz="0 0 0.23"/><geometry><box size="0.08 0.44 0.46"/></geometry></visual></link>
+  <joint name="gx80_lift_joint" type="prismatic">
+    <origin xyz="0 0 0.0"/><parent link="turntable_link"/><child link="torso_mast_link"/><axis xyz="0 0 1"/>
+    <limit lower="0.0" upper="0.700" effort="180" velocity="0.12"/>
+  </joint>
+  <link name="head_pan_link"><visual><origin xyz="0 0 0.09"/><geometry><sphere radius="0.075"/></geometry></visual></link>
+  <joint name="head_pan_joint" type="revolute">
+    <origin xyz="0 0 0.50"/><parent link="torso_mast_link"/><child link="head_pan_link"/><axis xyz="0 0 1"/>
+    <limit lower="-1.2" upper="1.2" effort="3" velocity="3.0"/>
+  </joint>
+  <link name="left_arm_upper"><visual><origin xyz="0.11 0 0"/><geometry><box size="0.219 0.055 0.055"/></geometry></visual></link>
+  <joint name="left_shoulder_pitch" type="revolute">
+    <origin xyz="0 0.220 0.460"/><parent link="torso_mast_link"/><child link="left_arm_upper"/><axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="28" velocity="1.5"/>
+  </joint>
+  <link name="left_arm_forearm"><visual><origin xyz="0.10 0 0"/><geometry><box size="0.213 0.045 0.045"/></geometry></visual></link>
+  <joint name="left_elbow_pitch" type="revolute">
+    <origin xyz="0.219 0 0"/><parent link="left_arm_upper"/><child link="left_arm_forearm"/><axis xyz="0 1 0"/>
+    <limit lower="-2.2" upper="2.2" effort="18" velocity="2.0"/>
+  </joint>
+  <link name="right_arm_upper"><visual><origin xyz="0.11 0 0"/><geometry><box size="0.219 0.055 0.055"/></geometry></visual></link>
+  <joint name="right_shoulder_pitch" type="revolute">
+    <origin xyz="0 -0.220 0.460"/><parent link="torso_mast_link"/><child link="right_arm_upper"/><axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="28" velocity="1.5"/>
+  </joint>
+  <link name="right_arm_forearm"><visual><origin xyz="0.10 0 0"/><geometry><box size="0.213 0.045 0.045"/></geometry></visual></link>
+  <joint name="right_elbow_pitch" type="revolute">
+    <origin xyz="0.219 0 0"/><parent link="right_arm_upper"/><child link="right_arm_forearm"/><axis xyz="0 1 0"/>
+    <limit lower="-2.2" upper="2.2" effort="18" velocity="2.0"/>
+  </joint>
+</robot>
