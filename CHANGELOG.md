@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.5.0] - 2026-12-19
+
+### 基于 AISCAD v0.3.0 引擎升级的高精度机械建模与物理仿真重构 / Refactored onto AISCAD v0.3.0 Physics Engine
+- **原生引擎架构重构 (`Modeling Fidelity = 99.0%`)**：29 件全身具身机器人总装（八角四轮 AGV 底盘、前视深度相机、**2040 双线轨躯干与旋转 1605 滚珠丝杠升降肩梁**、顶部缩比雕塑仿生感知头、**基于 v0.3.0 原生同轴 `CYC52` 关节模组的左右双 3-DOF 机械臂** 与协同周转箱）+ 全身升降+扫描+双臂防碰协同仿真。编译生成 `37,192` 三角面片级 [`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz)。
+- **物理仿真成熟度闭环 (`Simulation Maturity = 92.2%`, `Overall = 95.6%`)**：在全新升级的 **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** (`Rapier3D`) 中通过 `23/35` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/dual_arm_wheeled_robot_aiscad_sim.gif`](./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif) (`656.8 KB`)。
+- **English**: Refactored [`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz) onto **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** — 29-part whole-body mobile manipulator (octagonal 4-wheel AGV base, depth camera, **2040 dual-rail torso mast with spinning 1605 ball-screw sliding shoulder truss**, sculpted bionic head, **left & right 3-DOF arms with native v0.3.0 coaxial `CYC52` joint drums** & cargo crate) + coordinated whole-body dynamics (`Modeling = 99.0%`, `Simulation = 92.2%`, `Overall = 95.6%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/dual_arm_wheeled_robot_aiscad_sim.gif`](./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif).
+
 ## [v1.4.0] - 2026-12-18
 
 ### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation

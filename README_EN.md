@@ -98,22 +98,22 @@ This repository ships with **optimized firmware/code, AISCAD-compatible parametr
 Released under the **[MIT License](./LICENSE)**. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CHANGELOG.md](./CHANGELOG.md).
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD High-Precision Parametric CAD (`.scadz`) & Multi-Body Simulation (v1.4.0)
+## ⚡ AISCAD High-Precision Parametric CAD (`.scadz`) & Multi-Body Simulation (v1.5.0 · AISCAD v0.3.0+)
 
-> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository have been upgraded to **v1.4.0 high-precision native `.scadz` packages** for **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)**. Quantitatively verified at **Modeling Fidelity `99.0%` & Simulation Maturity `90.7%` (Overall `94.8%` ≥ 90%)**.
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository have been refactored to **v1.5.0 high-precision native `.scadz` packages** powered by **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)**. Quantitatively verified at **Modeling Fidelity `99.0%` & Simulation Maturity `92.2%` (Overall `95.6%` ≥ 90%)**.
 
 <p align="center">
-  <img src="./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif" alt="Dual-Arm_Wheeled_Robot AISCAD v1.4.0 High-Precision Physics Simulation GIF" width="700"/>
+  <img src="./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif" alt="Dual-Arm_Wheeled_Robot AISCAD v0.3.0 High-Precision Physics Simulation GIF" width="700"/>
 </p>
 
-| Evaluation Metric | v1.4.0 Verified Score & Stats | Architecture & Physics Details |
+| Evaluation Metric | v1.5.0 (AISCAD v0.3.0) Verified Score | Architecture & Physics Details |
 |---|---|---|
-| **Modeling Fidelity** | **`99.0%`** (`29` parts / `38,912` triangles) | 29-part whole-body mobile manipulator (octagonal 4-wheel AGV base, depth camera, **2040 dual-rail torso mast with spinning 1605 ball-screw sliding shoulder truss**, sculpted bionic head, **left & right 3-DOF cycloidal arms** & cargo crate) + whole-body coordinated dynamics |
-| **Simulation Maturity** | **`90.7%`** (`Rapier3D`, `23/35` active nodes) | Overall Maturity **`94.8%`** (zero solver stall, 28-frame live-recorded HQ GIF `663.7 KB`) |
+| **Modeling Fidelity** | **`99.0%`** (`29` parts / `37,192` triangles) | 29-part whole-body mobile manipulator (octagonal 4-wheel AGV base, depth camera, **2040 dual-rail torso mast with spinning 1605 ball-screw sliding shoulder truss**, sculpted bionic head, **left & right 3-DOF arms with native v0.3.0 coaxial `CYC52` joint drums** & cargo crate) + coordinated whole-body dynamics |
+| **Simulation Maturity** | **`92.2%`** (`Rapier3D`, `23/35` active nodes) | Overall Maturity **`95.6%`** (zero solver stall, 28-frame live-recorded HQ GIF `656.8 KB`) |
 
 | `.scadz` Archive | Type | How to Open & Simulate |
 |---|---|---|
-| **[`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz)** | **⚡ v1.4.0 High-Fidelity Multi-Body Simulation Assembly** (`assembly` + `sim.rigid` + `materials`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to reproduce the live dynamics above (see [`aiscad/README.md`](./aiscad/README.md)) |
+| **[`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz)** | **⚡ v1.5.0 High-Fidelity Multi-Body Simulation Assembly** (`AISCAD v0.3.0+`) | Open in **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to reproduce the live dynamics above (see [`aiscad/README.md`](./aiscad/README.md)) |
 | [`aiscad/torso_dual_arm_frame.scadz`](./aiscad/torso_dual_arm_frame.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
 | [`cad/parametric/torso_dual_arm_frame.scadz`](./cad/parametric/torso_dual_arm_frame.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
 

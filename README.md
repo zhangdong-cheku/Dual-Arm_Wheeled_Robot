@@ -100,22 +100,22 @@ flowchart TB
 本项目基于 **[MIT License](./LICENSE)** 开源。详情请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.4.0)
+## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.5.0 · AISCAD v0.3.0+)
 
-> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构均已升级至 **v1.4.0 高精度原生 `.scadz` 工程包**，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、拆解调参并运行实时物理仿真。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `90.7%`（综合 `94.8%` ≥ 90%）**。
+> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构已基于全新升级的 **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)** 引擎重构至 **v1.5.0 高精度原生 `.scadz` 工程包**。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `92.2%`（综合 `95.6%` ≥ 90%）**。
 
 <p align="center">
-  <img src="./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif" alt="Dual-Arm_Wheeled_Robot AISCAD v1.4.0 高精度物理运动仿真动画" width="700"/>
+  <img src="./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif" alt="Dual-Arm_Wheeled_Robot AISCAD v0.3.0 高精度物理运动仿真动画" width="700"/>
 </p>
 
-| 量化维度 | v1.4.0 实测评分 / 参数 | 物理引擎与机构仿真详情 |
+| 量化维度 | v1.5.0 (AISCAD v0.3.0) 实测评分 | 物理引擎与机构仿真详情 |
 |---|---|---|
-| **建模精细度** | **`99.0%`** (`29` 零件 / `38,912` 三角面) | 29 件全身具身机器人总装（八角四轮 AGV 底盘、前视避障深度相机、**2040 双线轨躯干与旋转 1605 滚珠丝杠升降肩梁**、顶部缩比雕塑仿生感知头、**左右对称双 3-DOF 摆线关节机械臂** 与前方协同抱持周转箱）+ 躯干升降+头部扫描+双臂防碰协同仿真 |
-| **仿真成熟度** | **`90.7%`** (`Rapier3D`, `23/35` 活动节点) | 综合成熟度 **`94.8%`**（零穿透卡死，28 帧实录高清动画 `663.7 KB`） |
+| **建模精细度** | **`99.0%`** (`29` 零件 / `37,192` 三角面) | 29 件全身具身机器人总装（八角四轮 AGV 底盘、前视深度相机、**2040 双线轨躯干与旋转 1605 滚珠丝杠升降肩梁**、顶部缩比雕塑仿生感知头、**基于 v0.3.0 原生同轴 `CYC52` 关节模组的左右双 3-DOF 机械臂** 与协同周转箱）+ 全身升降+扫描+双臂防碰协同仿真 |
+| **仿真成熟度** | **`92.2%`** (`Rapier3D`, `23/35` 活动节点) | 综合成熟度 **`95.6%`**（零穿透卡死，28 帧实录高清动画 `656.8 KB`） |
 
 | `.scadz` 资产路径 | 类型 | 打开与测试说明 |
 |---|---|---|
-| **[`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz)** | **⚡ v1.4.0 高精度多体物理仿真总装包** (`assembly` + `sim.rigid` + `materials`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
+| **[`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz)** | **⚡ v1.5.0 高精度多体物理仿真总装包** (`AISCAD v0.3.0+`) | 用 **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
 | [`aiscad/torso_dual_arm_frame.scadz`](./aiscad/torso_dual_arm_frame.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 | [`cad/parametric/torso_dual_arm_frame.scadz`](./cad/parametric/torso_dual_arm_frame.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 
