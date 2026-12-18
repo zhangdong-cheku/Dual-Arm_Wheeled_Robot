@@ -1,0 +1,82 @@
+<div align="center">
+
+# Dual-Arm Wheeled Robot
+
+**Open-Source Dual-Arm Wheeled Embodied Humanoid Integration Platform**  
+Mobile Lift Chassis · Dual 6-DOF Articulated Arms · Dexterous Hand / Rotary Gripper · Bionic Head · Teleoperation & Imitation Learning
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59f00.svg)](./LICENSE)
+[![Status](https://img.shields.io/badge/Status-In%20Active%20Development-2563eb.svg)](#open-source-subsystems--integration-map)
+[![Ecosystem](https://img.shields.io/badge/MOOC2.AI-ZhangGong%20Garage-7c3aed.svg)](https://mooc2.ai)
+
+[简体中文](./README.md) | **English**
+
+</div>
+
+---
+
+## Overview
+
+**Dual-Arm_Wheeled_Robot** is the flagship full-body embodied robotics integration platform by **MOOC2.AI · ZhangGong Garage** under the **[MIT License](./LICENSE)**.
+
+Combining a wheeled mobile lift chassis, dual 6-DOF articulated manipulators, interchangeable end-effectors, a bionic perception head, and low-cost leader-arm teleoperation, it serves as the umbrella system uniting our independently open-sourced robotics modules into a complete mobile-manipulation platform.
+
+> [!NOTE]
+> **Active Development Status**: Full-body torso CAD, wiring harnesses, and bimanual coordination software are under active development and will be uploaded incrementally. All major hardware & control subsystems listed below are already open-sourced and ready to build today.
+
+---
+
+## System Integration Architecture
+
+```mermaid
+flowchart TB
+    HEAD["Bionic Perception Head<br/>Embodied_Perception_Head"] --> TORSO["Torso & Bimanual Controller<br/>Dual-Arm_Wheeled_Robot"]
+    TELEOP["Leader-Arm Teleoperation<br/>Embodied_Learning_Operator"] --> TORSO
+    VISION["Hand Vision Perception<br/>Hand-Vision-Perception-System"] --> TORSO
+    TORSO --> ARML["Left 6-DOF Arm<br/>6-DOF_Articulated_Robot_ArmV1"]
+    TORSO --> ARMR["Right 6-DOF Arm<br/>6-DOF_Articulated_Robot_ArmV1"]
+    ARML --> EEL["Dexterous Hand<br/>Multi-Finger-Dexterous-Manipulator"]
+    ARMR --> EER["Rotary Wrist Gripper<br/>Rotary_Gripper_EE"]
+    TORSO --> BASE["Mobile Lift Base<br/>VLS-AGV"]
+```
+
+---
+
+## Open-Source Subsystems & Integration Map
+
+| Subsystem | Repository | Status | Highlights |
+|---|---|---|---|
+| **Mobile Lift Chassis** | [`VLS-AGV`](https://github.com/zhangdong-cheku/VLS-AGV) | Released | 680×412×1121 mm drive chassis + 360° turntable + 700 mm vertical ball-screw lift |
+| **Joint Actuators** | [`3D-Printed-Cycloidal-Drive-V2`](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V2) | Released | 225:1 double-cycloidal 3D-printed actuator + ESP32 SimpleFOC + BLE host |
+| **Dual Manipulator Arms** | [`6-DOF_Articulated_Robot_ArmV1`](https://github.com/zhangdong-cheku/6-DOF_Articulated_Robot_ArmV1) | Released | Low-cost 3D-printed 6-DOF arm with full SolidWorks/STEP CAD, BOM & FOC firmware |
+| **End-Effectors** | [`Multi-Finger-Dexterous-Manipulator`](https://github.com/zhangdong-cheku/Multi-Finger-Dexterous-Manipulator) / [`Rotary_Gripper_EE`](https://github.com/zhangdong-cheku/Rotary_Gripper_EE) | Released | 10-servo dexterous hand (w/ Isaac Sim) & 4-servo BLE rotary gripper |
+| **Perception Head** | [`Embodied_Perception_Head`](https://github.com/zhangdong-cheku/Embodied_Perception_Head) | Released | 16-servo animatronic head with 8-plate 3MF & Python GUI |
+| **Teleoperation Leader** | [`Embodied_Learning_Operator`](https://github.com/zhangdong-cheku/Embodied_Learning_Operator) | Released | 4-ch AS5600 leader arm + 100 Hz UDP + PyBullet URDF sim |
+| **Full-Body Integration** | **`Dual-Arm_Wheeled_Robot`** (this repo) | In Progress | Torso CAD assembly, power distribution & bimanual control stack |
+
+---
+
+## Target Application Domains
+
+- **Hospitality & Retail Service**: Autonomous greeting, room/table delivery, bimanual tray clearing, and shelf restocking.
+- **Healthcare & Lab Automation**: Closed-loop hospital logistics, elderly daily-living assistance, and 24/7 laboratory sample handling.
+- **Flexible Manufacturing & Hazardous Inspection**: Dual-arm light assembly, multi-angle optical inspection, bin picking, and remote substation/radiation-zone operation.
+
+---
+
+## Roadmap
+
+- [x] Open-source core hardware/firmware subsystems (chassis, actuators, arms, end-effectors, perception head, teleoperation)
+- [ ] Publish full-body torso assembly CAD (SolidWorks / STEP / [`AISCAD`](https://github.com/zhangdong-cheku/AISCAD) parametric models)
+- [ ] Publish full-body power distribution schematics and consolidated BOM
+- [ ] Release bimanual teleoperation & simulation bundle (URDF / MuJoCo / Isaac Sim)
+
+---
+
+## Community & License
+
+<p align="center">
+  <img src="./QQ群/QQ群.png" alt="Community QQ Group QR Code" width="320"/>
+</p>
+
+Released under the **[MIT License](./LICENSE)**. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CHANGELOG.md](./CHANGELOG.md).
