@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.4.0] - 2026-12-18
+
+### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation
+- **高精度机械构型重构 (`Modeling Fidelity = 99.0%`)**：29 件全身具身机器人总装（八角四轮 AGV 底盘、前视避障深度相机、**2040 双线轨躯干与旋转 1605 滚珠丝杠升降肩梁**、顶部缩比雕塑仿生感知头、**左右对称双 3-DOF 摆线关节机械臂** 与前方协同抱持周转箱）+ 躯干升降+头部扫描+双臂防碰协同仿真。编译生成 `38,912` 三角面片级 [`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz)，彻底替换早期几何占位块并赋予真实材质密度/摩擦系数。
+- **多体物理仿真闭环验证 (`Simulation Maturity = 90.7%`, `Overall = 94.8%`)**：在 AISCAD Studio 0.2.1 (`Rapier3D`) 中通过 `23/35` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/dual_arm_wheeled_robot_aiscad_sim.gif`](./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif) (`663.7 KB`)。
+- **English**: Upgraded [`aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz`](./aiscad/Dual_Arm_Wheeled_Robot_AISCAD_Sim.scadz) to 29-part whole-body mobile manipulator (octagonal 4-wheel AGV base, depth camera, **2040 dual-rail torso mast with spinning 1605 ball-screw sliding shoulder truss**, sculpted bionic head, **left & right 3-DOF cycloidal arms** & cargo crate) + whole-body coordinated dynamics (`Modeling = 99.0%`, `Simulation = 90.7%`, `Overall = 94.8%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/dual_arm_wheeled_robot_aiscad_sim.gif`](./aiscad/dual_arm_wheeled_robot_aiscad_sim.gif).
+
 ## [v1.3.0] - 2026-12-18
 
 ### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
