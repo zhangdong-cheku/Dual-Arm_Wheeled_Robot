@@ -1,0 +1,8 @@
+﻿类别,名称,规格型号,数量,参考单价(CNY),备注
+移动底盘,VLS-AGV 垂直升降小车,完整子系统,1套,2400,见 VLS-AGV 仓库
+双臂本体,6-DOF_Articulated_Robot_ArmV1,左右各 1 条,2套,1250,共 10 路 FOC 关节
+末端执行器,灵巧手 + 旋转夹爪,左右末端组合,1套,420,见对应末端仓库
+感知头部,Embodied_Perception_Head,16路仿生头,1套,390,见感知头仓库
+躯干框架,2020/4040 铝型材 + 法兰 + 紧固件,按 torso_dual_arm_frame.scad,1套,320,含 45° 加强角码
+能源配电,24V 20Ah 磷酸铁锂 + 15V/5V DC-DC + 急停,含 40A 断路器,1套,780,三路独立配电
+主控算力,Mini-PC / Jetson Orin Nano,Ubuntu / Windows,1台,1800,双臂规划与视觉推理
